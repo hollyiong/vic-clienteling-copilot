@@ -1,436 +1,221 @@
-# app.py — VIC Clienteling & GenAI Prompt Engine · Maison Edition
-# Louis Vuitton-inspired luxury theme. Runs on Streamlit Community Cloud.
-# Template mode = no API key needed. LLM mode = OpenAI or DeepSeek.
+# app.py — VIC Clienteling Studio (LV-inspired)
 import re
 import streamlit as st
 
-st.set_page_config(
-    page_title="VIC Clienteling Copilot · Maison Edition",
-    page_icon="◆",
-    layout="wide",
-)
+st.set_page_config(page_title="VIC · Clienteling Studio", page_icon="◆", layout="wide")
 
-# ============================================================
-# LV Luxury Theme
-# ============================================================
+# ---------- LV-inspired CSS ----------
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+.stApp { background: #F7F4EE; color: #1A1A1A; }
+h1, h2, h3 { font-family: 'Cormorant Garamond','Playfair Display',Georgia,serif !important;
+             font-weight: 400 !important; letter-spacing: 0.02em; color: #1A1A1A; }
+p, label, .stMarkdown, .stTextInput, .stSelectbox, .stRadio {
+    font-family: 'Helvetica Neue','Inter',-apple-system,sans-serif; }
 
-    .stApp { background-color: #FAF6EF; }
-    body, p, span, label, div { color: #3D2817; }
+.brand-header { text-align:center; padding: 2.6rem 0 1.8rem 0; border-bottom: 1px solid #D4CFC4; }
+.brand-mark { font-family:'Cormorant Garamond',Georgia,serif; font-size: 1.6rem;
+              letter-spacing: 0.55em; text-transform: uppercase; color:#1A1A1A;
+              margin-bottom: 0.4rem; padding-left: 0.55em; }
+.brand-tagline { font-size: 0.65rem; letter-spacing: 0.32em; text-transform: uppercase;
+                 color:#8B8378; }
 
-    h1, h2, h3, h4 {
-        color: #3D2817 !important;
-        font-family: 'Cormorant Garamond', 'Georgia', serif !important;
-        letter-spacing: 0.5px;
-    }
-    .stCaption, [data-testid="stCaptionContainer"] p {
-        color: #7A5C3F !important;
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 12px !important;
-    }
+.hero { text-align:center; padding: 3.4rem 0 2.4rem 0; }
+.hero-title { font-family:'Cormorant Garamond',Georgia,serif; font-size: 2.9rem;
+              font-weight: 400; line-height: 1.15; color:#1A1A1A; margin-bottom: 1rem; }
+.hero-sub { font-size: 0.92rem; color:#6B6358; letter-spacing: 0.02em;
+            max-width: 620px; margin: 0 auto; line-height: 1.75; }
+.gold-rule { border: none; border-top: 1px solid #B59E5F; width: 48px; margin: 1.6rem auto; }
 
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #3D2817 0%, #2A1B0F 100%);
-    }
-    [data-testid="stSidebar"] * { color: #FAF6EF !important; }
-    [data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] h3 {
-        color: #C9A227 !important;
-        font-family: 'Cormorant Garamond', serif !important;
-        letter-spacing: 1px;
-    }
-    [data-testid="stSidebar"] .stSelectbox label,
-    [data-testid="stSidebar"] .stRadio label,
-    [data-testid="stSidebar"] .stTextInput label {
-        color: #C9A227 !important;
-        font-family: 'Montserrat', sans-serif !important;
-        font-size: 11px !important;
-        letter-spacing: 2px !important;
-        text-transform: uppercase !important;
-    }
+.section-label { font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+                 color:#8B8378; margin: 1.6rem 0 1rem 0; padding-bottom: 0.5rem;
+                 border-bottom: 1px solid #D4CFC4; }
 
-    .stButton > button {
-        background-color: #3D2817 !important;
-        color: #C9A227 !important;
-        border: 1px solid #C9A227 !important;
-        font-family: 'Cormorant Garamond', serif !important;
-        font-weight: 600 !important;
-        letter-spacing: 3px !important;
-        text-transform: uppercase;
-        padding: 12px 24px !important;
-        border-radius: 2px !important;
-    }
-    .stButton > button:hover {
-        background-color: #C9A227 !important;
-        color: #3D2817 !important;
-    }
+.message-card { background:#FFFFFF; border:1px solid #D4CFC4; padding: 2.4rem 2.6rem;
+                font-family:'Cormorant Garamond',Georgia,serif; font-size: 1.05rem;
+                line-height: 1.95; color:#1A1A1A; white-space: pre-wrap; min-height: 360px; }
+.message-empty { background:#FFFFFF; border:1px dashed #D4CFC4; padding: 2.4rem 2.6rem;
+                 font-family:'Cormorant Garamond',Georgia,serif; font-size: 1rem;
+                 line-height: 1.9; color:#8B8378; min-height: 360px; font-style: italic; }
 
-    .brand-header {
-        text-align: center;
-        padding: 28px 0 20px 0;
-        border-bottom: 2px solid #C9A227;
-        margin-bottom: 28px;
-    }
-    .brand-header h1 {
-        color: #3D2817 !important;
-        font-family: 'Cormorant Garamond', serif !important;
-        font-size: 46px !important;
-        font-weight: 600 !important;
-        letter-spacing: 10px;
-        margin: 0;
-    }
-    .brand-header .subtitle {
-        color: #7A5C3F;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 11px;
-        letter-spacing: 6px;
-        text-transform: uppercase;
-        margin-top: 10px;
-    }
-    .brand-header .monogram {
-        color: #C9A227;
-        font-size: 18px;
-        letter-spacing: 14px;
-        margin-top: 12px;
-    }
+.stButton > button { background:#1A1A1A; color:#F7F4EE; border:none; border-radius:0;
+                     padding: 0.9rem 2.4rem; font-family:'Helvetica Neue',sans-serif;
+                     font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+                     font-weight: 500; }
+.stButton > button:hover { background:#B59E5F; color:#FFFFFF; }
+.stSelectbox div[data-baseweb="select"] > div, .stTextInput input {
+    background:#FFFFFF !important; border:1px solid #D4CFC4 !important; border-radius:0 !important; }
 
-    .stTextArea textarea {
-        background-color: #FFFFFF !important;
-        border: 1px solid #C9A227 !important;
-        border-radius: 2px !important;
-        font-family: 'Cormorant Garamond', serif !important;
-        font-size: 15px !important;
-        color: #3D2817 !important;
-        line-height: 1.75 !important;
-    }
+.footer { text-align:center; padding: 2.6rem 0 1rem 0; font-size: 0.62rem;
+          letter-spacing: 0.28em; text-transform: uppercase; color:#8B8378;
+          border-top: 1px solid #D4CFC4; margin-top: 3.4rem; }
 
-    .stSelectbox > div > div {
-        background-color: #FAF6EF !important;
-        border-color: #C9A227 !important;
-    }
-
-    [data-testid="stAlert"] {
-        background-color: #FAF6EF !important;
-        border: 1px solid #C9A227 !important;
-        border-left: 4px solid #C9A227 !important;
-    }
-    [data-testid="stAlert"] * { color: #3D2817 !important; }
-
-    hr { border-color: #C9A227 !important; }
-
-    .section-label {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 11px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: #C9A227;
-        margin: 18px 0 10px 0;
-        padding-bottom: 4px;
-        border-bottom: 1px solid #C9A227;
-    }
+#MainMenu, footer, header { visibility: hidden; }
+.block-container { padding-top: 1rem; max-width: 1120px; }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<div class="brand-header">
-    <h1>VIC CLIENTELING</h1>
-    <div class="subtitle">GenAI Prompt Engine</div>
-    <div class="monogram">◆ ◆ ◆</div>
-</div>
-""", unsafe_allow_html=True)
-
-# ============================================================
-# Data
-# ============================================================
-CRM_SUBJECTS = [
-    "1. Private Collection Previews & Early Access",
-    "2. Exclusive VIP Events & Salon Experiences",
-    "3. Bespoke & Made-to-Order Consultations",
-    "4. Milestone & Life-Event Recognition",
-    "5. Curated Styling & Wardrobe Edits",
-    "6. After-Sales Care, Repairs & Maintenance",
-    "7. Restock & Wishlist Alerts",
-    "8. Travel & Destination Concierge Outreach",
-    "9. Client Advisor Introduction & Transition",
-    "10. Quiet Re-Engagement (Lapsed VIP Check-Ins)",
-]
-
-CRM_ANGLES = {
-    "1. Private Collection Previews & Early Access": {
-        "opening": {
-            "en": "Before the collection reaches the floor, I wanted to offer you a private preview.",
-            "zh_hant": "在系列正式陳列之前，我想先邀請您蒞臨私人預覽。",
-            "zh_hans": "在系列正式陈列之前，我想先邀请您莅临私人预览。",
-        },
-        "cta": {
-            "en": "I would be glad to arrange a private viewing at your convenience, including a quiet hour before opening if you prefer.",
-            "zh_hant": "如您方便，我可為您安排私人鑑賞時段；若您偏好更安靜的環境，亦可安排開店前的專屬時段。",
-            "zh_hans": "如您方便，我可为您安排私人鉴赏时段；若您偏好更安静的环境，亦可安排开店前的专属时段。",
-        },
-    },
-    "2. Exclusive VIP Events & Salon Experiences": {
-        "opening": {
-            "en": "We are hosting an intimate salon evening for a small circle of clients, and your presence would mean a great deal.",
-            "zh_hant": "我們正為少數尊貴客戶舉辦一場私密沙龍晚宴，若您能撥冗出席，將是我們的榮幸。",
-            "zh_hans": "我们正为少数尊贵客户举办一场私密沙龙晚宴，若您能拨冗出席，将是我们的荣幸。",
-        },
-        "cta": {
-            "en": "May I reserve a place for you?",
-            "zh_hant": "可否為您預留席位？",
-            "zh_hans": "可否为您预留席位？",
-        },
-    },
-    "3. Bespoke & Made-to-Order Consultations": {
-        "opening": {
-            "en": "A bespoke piece is not ordered — it is composed, over a conversation about how you live.",
-            "zh_hant": "訂製之作並非訂購而得——它源於一場關於您生活方式的對話。",
-            "zh_hans": "订制之作并非订购而得——它源于一场关于您生活方式的对话。",
-        },
-        "cta": {
-            "en": "I would be glad to schedule a private consultation with our atelier specialist.",
-            "zh_hant": "我很樂意為您安排與工坊專家的私人諮詢。",
-            "zh_hans": "我很乐意为您安排与工坊专家的私人咨询。",
-        },
-    },
-    "4. Milestone & Life-Event Recognition": {
-        "opening": {
-            "en": "I was thinking of you this week, and of the milestones you have shared with us over the years.",
-            "zh_hant": "這週我想起您，以及您這些年與我們分享的每個重要時刻。",
-            "zh_hans": "这周我想起您，以及您这些年与我们分享的每个重要时刻。",
-        },
-        "cta": {
-            "en": "It would be my pleasure to prepare something special, purely as a small token of our regard.",
-            "zh_hant": "若蒙您允許，我希望能為您備上一份心意，聊表我們的敬意。",
-            "zh_hans": "若蒙您允许，我希望能为您备上一份心意，聊表我们的敬意。",
-        },
-    },
-    "5. Curated Styling & Wardrobe Edits": {
-        "opening": {
-            "en": "I have put together a small edit for you, drawn from the pieces I know you wear most.",
-            "zh_hant": "我為您整理了一份小選輯，取自我所知您最常穿著的單品。",
-            "zh_hans": "我为您整理了一份小选辑，取自我所知您最常穿着的单品。",
-        },
-        "cta": {
-            "en": "Would you like me to send the lookbook through, or walk you through it in the salon?",
-            "zh_hant": "您希望我將造型冊發送給您，還是在沙龍中為您逐一介紹？",
-            "zh_hans": "您希望我将造型册发送给您，还是在沙龙中为您逐一介绍？",
-        },
-    },
-    "6. After-Sales Care, Repairs & Maintenance": {
-        "opening": {
-            "en": "I was reviewing your pieces and thought this might be the right moment to offer a spa treatment or servicing.",
-            "zh_hant": "我正檢視您的收藏，覺得此刻或許適合為您安排一次護理或保養服務。",
-            "zh_hans": "我正检视您的收藏，觉得此刻或许适合为您安排一次护理或保养服务。",
-        },
-        "cta": {
-            "en": "Our atelier can collect and return the piece within the usual turnaround — shall I arrange it?",
-            "zh_hant": "我們的工坊可在一般工期內取件並送回，可否為您安排？",
-            "zh_hans": "我们的工坊可在一般工期内取件并送回，可否为您安排？",
-        },
-    },
-    "7. Restock & Wishlist Alerts": {
-        "opening": {
-            "en": "A piece you had expressed interest in has just arrived, and I wanted you to be the first to know.",
-            "zh_hant": "您曾表示興趣的一件作品剛剛到店，我想第一時間通知您。",
-            "zh_hans": "您曾表示兴趣的一件作品刚刚到店，我想第一时间通知您。",
-        },
-        "cta": {
-            "en": "Shall I reserve it for your viewing?",
-            "zh_hant": "可否為您預留鑑賞？",
-            "zh_hans": "可否为您预留鉴赏？",
-        },
-    },
-    "8. Travel & Destination Concierge Outreach": {
-        "opening": {
-            "en": "I noticed you may be travelling soon, and wanted to connect you with our boutique there.",
-            "zh_hant": "我留意到您或許即將出行，希望能為您聯繫當地精品店。",
-            "zh_hans": "我留意到您或许即将出行，希望能为您联系当地精品店。",
-        },
-        "cta": {
-            "en": "Would a private appointment at your destination be helpful?",
-            "zh_hant": "在您的目的地安排一場私人預約，是否方便？",
-            "zh_hans": "在您的目的地安排一场私人预约，是否方便？",
-        },
-    },
-    "9. Client Advisor Introduction & Transition": {
-        "opening": {
-            "en": "I would like to personally introduce a colleague who will be looking after you going forward, chosen carefully to match your tastes.",
-            "zh_hant": "我想親自向您介紹一位今後將為您服務的同事，她/他經細心挑選，以契合您的品味。",
-            "zh_hans": "我想亲自向您介绍一位今后将为您服务的同事，她/他经细心挑选，以契合您的品味。",
-        },
-        "cta": {
-            "en": "Would you be open to a brief introduction over coffee in the salon?",
-            "zh_hant": "您是否願意在沙龍中以一杯咖啡的時間，讓我們為您介紹？",
-            "zh_hans": "您是否愿意在沙龙中以一杯咖啡的时间，让我们为您介绍？",
-        },
-    },
-    "10. Quiet Re-Engagement (Lapsed VIP Check-Ins)": {
-        "opening": {
-            "en": "It has been some months since we last spoke, and you crossed my mind — I hope this finds you well.",
-            "zh_hant": "距離上次聯絡已有一段時日，我忽然想起您——盼您一切安好。",
-            "zh_hans": "距离上次联络已有一段时日，我忽然想起您——盼您一切安好。",
-        },
-        "cta": {
-            "en": "There is no occasion behind this note — only a quiet invitation to visit when it suits you.",
-            "zh_hant": "此訊並無特別事由——僅是一份輕聲邀請，待您方便時蒞臨。",
-            "zh_hans": "此讯并无特别事由——仅是一份轻声邀请，待您方便时莅临。",
-        },
-    },
-}
-
+# ---------- Data ----------
 FASHION_BRANDS = [
-    "Louis Vuitton", "Hermès", "Chanel", "Dior", "Gucci", "Prada",
-    "Saint Laurent", "Burberry", "Fendi", "Balenciaga", "Celine",
-    "Bottega Veneta", "Loewe", "Givenchy", "Valentino", "Versace",
-    "Giorgio Armani", "Alexander McQueen", "Moncler", "Brunello Cucinelli",
-    "Balmain", "Dolce & Gabbana", "Tom Ford", "Cartier", "Rolex",
-    "Ralph Lauren", "Calvin Klein", "Tommy Hilfiger", "Coach", "Chloé",
-    "Alaïa", "Acne Studios", "Comme des Garçons", "Carolina Herrera",
-    "Ferragamo", "Tod's", "Longchamp", "Dsquared2",
+    "Hermès","Louis Vuitton","Chanel","Dior","Gucci","Prada","Saint Laurent","Burberry",
+    "Fendi","Balenciaga","Celine","Bottega Veneta","Loewe","Givenchy","Valentino","Versace",
+    "Giorgio Armani","Alexander McQueen","Moncler","Brunello Cucinelli","Balmain",
+    "Dolce & Gabbana","Tom Ford","Cartier","Rolex","Ralph Lauren","Calvin Klein",
+    "Tommy Hilfiger","Coach","Chloé","Alaïa","Acne Studios","Comme des Garçons",
+    "Carolina Herrera","Ferragamo","Tod's","Longchamp","Dsquared2",
 ]
 
 BEAUTY_BRANDS = [
-    "La Mer", "Estée Lauder", "SkinCeuticals", "CeraVe", "Clinique",
-    "Olay", "Neutrogena", "NIVEA", "Cetaphil", "Aveeno",
-    "Vaseline", "Drunk Elephant", "Augustinus Bader", "La Prairie",
-    "Shiseido", "SK-II", "LANEIGE", "Sulwhasoo", "M.A.C Cosmetics",
-    "NARS", "Charlotte Tilbury", "Fenty Beauty", "Rare Beauty",
-    "YSL Beauty", "Dior Beauty", "Chanel Beauty", "Armani Beauty",
-    "Bobbi Brown", "Lancôme", "Huda Beauty", "Anastasia Beverly Hills",
-    "Laura Mercier", "Innisfree", "The Body Shop", "Bath & Body Works",
-    "Diptyque", "Prada Beauty", "K18", "Living Proof", "Too Faced",
-    "Smashbox", "Morphe", "KIKO MILANO", "Rimmel", "essence",
-    "Aquaphor", "Jergens", "Gold Bond", "Victoria Beckham Beauty",
-    "Westman Atelier", "Valmont", "Tata Harper",
+    "Estée Lauder","La Mer","SkinCeuticals","CeraVe","Clinique","Olay","Neutrogena",
+    "NIVEA","Cetaphil","Aveeno","Vaseline","Drunk Elephant","Augustinus Bader",
+    "La Prairie","Shiseido","SK-II","LANEIGE","Sulwhasoo","M.A.C Cosmetics","NARS",
+    "Charlotte Tilbury","Fenty Beauty","Rare Beauty","YSL Beauty","Dior Beauty",
+    "Chanel Beauty","Armani Beauty","Bobbi Brown","Lancôme","Huda Beauty",
+    "Anastasia Beverly Hills","Laura Mercier","Innisfree","The Body Shop",
+    "Bath & Body Works","Diptyque","Prada Beauty","K18","Living Proof","Too Faced",
+    "Smashbox","Morphe","KIKO MILANO","Rimmel","essence","Aquaphor","Jergens",
+    "Gold Bond","Victoria Beckham Beauty","Westman Atelier","Valmont","Tata Harper",
 ]
 
-FASHION_PRODUCTS = [
-    {
-        "name": "Signature Leather Tote",
-        "collection": "Icons",
-        "story": {
-            "en": "A structured leather tote, hand-finished with the maison's signature saddle-stitch — the same stitch that has carried the atelier's reputation for generations.",
-            "zh_hant": "結構化皮革托特包，以品牌標誌性鞍縫手工完成——同一針法，承載工坊世代聲譽。",
-            "zh_hans": "结构化皮革托特包，以品牌标志性鞍缝手工完成——同一针法，承载工坊世代声誉。",
-        },
-    },
-    {
-        "name": "Cashmere Travel Set",
-        "collection": "Travel",
-        "story": {
-            "en": "A cashmere travel set, woven in the maison's historic atelier and finished with hand-rolled edges — made for the client who moves between cities.",
-            "zh_hant": "喀什米爾旅行套裝，於品牌歷史工坊織造，並以手工捲邊完成——為穿梭城市的客戶而設。",
-            "zh_hans": "喀什米尔旅行套装，于品牌历史工坊织造，并以手工卷边完成——为穿梭城市的客户而设。",
-        },
-    },
-    {
-        "name": "Allocation-Only Timepiece",
-        "collection": "Haute Horlogerie",
-        "story": {
-            "en": "An allocation-only timepiece, released in a strictly limited series and reserved for the maison's most established clients.",
-            "zh_hant": "配額限定腕錶，以嚴格限量系列發佈，專為品牌最資深客戶保留。",
-            "zh_hans": "配额限定腕表，以严格限量系列发布，专为品牌最资深客户保留。",
-        },
-    },
+OUTREACH_SUBJECTS = [
+    "Private Collection Previews & Early Access",
+    "Exclusive VIP Events & Salon Experiences",
+    "Bespoke & Made-to-Order Consultations",
+    "Milestone & Life-Event Recognition",
+    "Curated Styling & Wardrobe Edits",
+    "After-Sales Care, Repairs & Maintenance",
+    "Restock & Wishlist Alerts",
+    "Travel & Destination Concierge Outreach",
+    "Client Advisor Introduction & Transition",
+    "Quiet Re-Engagement (Lapsed VIP Check-Ins)",
 ]
 
-BEAUTY_PRODUCTS = [
-    {
-        "name": "Renewing Night Serum",
-        "collection": "Skincare",
-        "story": {
-            "en": "A renewing night serum, formulated with the maison's signature botanical complex and tested over twelve weeks.",
-            "zh_hant": "賦活夜間精華，以品牌標誌性植物複合物配方，經十二週測試。",
-            "zh_hans": "赋活夜间精华，以品牌标志性植物复合物配方，经十二周测试。",
-        },
+SUBJECT_CONTEXT = {
+    "Private Collection Previews & Early Access": {
+        "en": "the private preview for the new collection",
+        "zh_hant": "新系列的私人預覽",
+        "zh_hans": "新系列的私人预览",
+        "cta_en": "Would you like me to reserve a quiet slot for you before it opens to the wider client base?",
+        "cta_zh_hant": "您希望我為您在對外開放前預留一個安靜的時段嗎？",
+        "cta_zh_hans": "您希望我为您在对外开放前预留一个安静的时段吗？",
     },
-    {
-        "name": "Signature Eau de Parfum",
-        "collection": "Fragrance",
-        "story": {
-            "en": "The maison's signature eau de parfum, built around a single rare flower and layered with warm woods.",
-            "zh_hant": "品牌標誌性淡香精，以單一珍稀花卉為核心，疊加溫暖木質調。",
-            "zh_hans": "品牌标志性淡香精，以单一珍稀花卉为核心，叠加温暖木质调。",
-        },
+    "Exclusive VIP Events & Salon Experiences": {
+        "en": "an intimate salon evening we are hosting",
+        "zh_hant": "我們即將舉辦的一場私密 salon 晚宴",
+        "zh_hans": "我们即将举办的一场私密 salon 晚宴",
+        "cta_en": "If it sounds like something you would enjoy, I can hold a seat for you — no obligation at all.",
+        "cta_zh_hant": "若這聽起來是您會喜歡的，我可為您留一個座位——完全沒有壓力。",
+        "cta_zh_hans": "若这听起来是您会喜欢的，我可为您留一个座位——完全没有压力。",
     },
-    {
-        "name": "Velvet Lip Collection",
-        "collection": "Makeup",
-        "story": {
-            "en": "A velvet lip collection, released in seasonal editions and finished with the maison's signature embossing.",
-            "zh_hant": "絲絨唇妝系列，以季節限定版本發佈，並以品牌標誌性壓印完成。",
-            "zh_hans": "丝绒唇妆系列，以季节限定版本发布，并以品牌标志性压印完成。",
-        },
+    "Bespoke & Made-to-Order Consultations": {
+        "en": "a bespoke consultation",
+        "zh_hant": "一次度身訂製的諮詢",
+        "zh_hans": "一次度身定制的咨询",
+        "cta_en": "If you are curious, I can arrange a one-to-one consultation at a time that suits you.",
+        "cta_zh_hant": "若您有興趣，我可安排一個適合您的時間，做一次一對一諮詢。",
+        "cta_zh_hans": "若您有兴趣，我可安排一个适合您的时间，做一次一对一咨询。",
     },
-]
+    "Milestone & Life-Event Recognition": {
+        "en": "the milestone you mentioned recently",
+        "zh_hant": "您最近提及的里程碑",
+        "zh_hans": "您最近提及的里程碑",
+        "cta_en": "I would love to help mark it in a small way — shall I pop a note in the post?",
+        "cta_zh_hant": "我很想以小小的方式為您紀念——我可以寄一張手寫卡片給您嗎？",
+        "cta_zh_hans": "我很想以小小的方式为您纪念——我可以寄一张手写卡片给您吗？",
+    },
+    "Curated Styling & Wardrobe Edits": {
+        "en": "a small styling edit I put together",
+        "zh_hant": "我為您整理的一份造型選輯",
+        "zh_hans": "我为您整理的一份造型选辑",
+        "cta_en": "If you would like, I can send the two or three pieces that came to mind — no rush to decide.",
+        "cta_zh_hant": "若您想看，我可把想到的兩三件單品發給您——不用急著決定。",
+        "cta_zh_hans": "若您想看，我可把想到的两三件单品发给您——不用急着决定。",
+    },
+    "After-Sales Care, Repairs & Maintenance": {
+        "en": "the care and servicing of the pieces you own",
+        "zh_hant": "您收藏作品的保養與維修",
+        "zh_hans": "您收藏作品的保养与维修",
+        "cta_en": "If it feels like the right moment, I can arrange a complimentary service check at your convenience.",
+        "cta_zh_hant": "若時間合適，我可為您安排一次免費的保養檢查，時間由您決定。",
+        "cta_zh_hans": "若时间合适，我可为您安排一次免费的保养检查，时间由您决定。",
+    },
+    "Restock & Wishlist Alerts": {
+        "en": "the piece you had mentioned was on your wishlist",
+        "zh_hant": "您提過在願望清單上的那一件",
+        "zh_hans": "您提过在愿望清单上的那一件",
+        "cta_en": "I have put one aside — let me know if you would like me to keep it or release it.",
+        "cta_zh_hant": "我已為您留起一件——若您想保留或釋放，請告訴我。",
+        "cta_zh_hans": "我已为您留起一件——若您想保留或释放，请告诉我。",
+    },
+    "Travel & Destination Concierge Outreach": {
+        "en": "your upcoming trip",
+        "zh_hant": "您即將展開的旅程",
+        "zh_hans": "您即将展开的旅程",
+        "cta_en": "If it helps, I can connect you with the boutique there for a quiet hour of shopping.",
+        "cta_zh_hant": "若您需要，我可為您聯繫當地的精品店，安排一段安靜的購物時光。",
+        "cta_zh_hans": "若您需要，我可为您联系当地的精品店，安排一段安静的购物时光。",
+    },
+    "Client Advisor Introduction & Transition": {
+        "en": "the transition of your client advisor",
+        "zh_hant": "您的客戶顧問交接",
+        "zh_hans": "您的客户顾问交接",
+        "cta_en": "I would be glad to be your point of contact going forward — if you would like, I can send a short hello.",
+        "cta_zh_hant": "我很樂意成為您日後的對接人——若您願意，我可先向您簡單打個招呼。",
+        "cta_zh_hans": "我很乐意成为您日后的对接人——若您愿意，我可先向您简单打个招呼。",
+    },
+    "Quiet Re-Engagement (Lapsed VIP Check-Ins)": {
+        "en": "the fact that it has been a while",
+        "zh_hant": "我們已有一段時間沒有聯絡",
+        "zh_hans": "我们已有一段时间没有联络",
+        "cta_en": "No agenda at all — just wanted to say hello. If you ever feel like a quiet coffee in the salon, I am here.",
+        "cta_zh_hant": "沒有任何目的——只是想向您問好。若哪天想在 salon 安靜喝杯咖啡，我隨時在。",
+        "cta_zh_hans": "没有任何目的——只是想向您问好。若哪天想在 salon 安静喝杯咖啡，我随时在。",
+    },
+}
 
-# ============================================================
-# Logic
-# ============================================================
-def pick_product(category, crm_subject):
-    base = FASHION_PRODUCTS if category == "Fashion" else BEAUTY_PRODUCTS
-    if "Restock" in crm_subject or "Wishlist" in crm_subject:
-        return base[2]
-    if "Travel" in crm_subject:
-        return base[1]
-    return base[0]
+LANGS = {"English": "en", "繁體中文": "zh_hant", "简体中文": "zh_hans"}
 
-
-def template_message(crm_subject, lang, brand, category, product):
-    salutation = {
-        "en": "Dear client,",
-        "zh_hant": "尊敬的客戶：",
-        "zh_hans": "尊敬的客户：",
+# ---------- Message generation ----------
+def template_message(subject, brand, client_name, client_detail, item, lang):
+    """Write to one real person, hook a real detail, tie to a specific item, end low-pressure."""
+    ctx = SUBJECT_CONTEXT[subject]
+    item_ref = {
+        "en": f"the {item} from {brand}" if item else f"the pieces from {brand}",
+        "zh_hant": f"{brand} 的 {item}" if item else f"{brand} 的作品",
+        "zh_hans": f"{brand} 的 {item}" if item else f"{brand} 的作品",
     }[lang]
-    opening = CRM_ANGLES[crm_subject]["opening"][lang]
-    story = product["story"][lang]
-    cta = CRM_ANGLES[crm_subject]["cta"][lang]
-    optout = {
-        "en": "If you would prefer not to receive these notes, just let me know and I will adjust.",
-        "zh_hant": "如您不欲接收此類訊息，請告知，我會為您調整聯絡安排。",
-        "zh_hans": "如您不愿接收此类信息，请告知，我会为您调整联络安排。",
-    }[lang]
-    intro = {
-        "en": f"I am writing from {brand}.",
-        "zh_hant": f"我來自 {brand}，特此致函。",
-        "zh_hans": f"我来自 {brand}，特此致函。",
-    }[lang]
-    return f"{salutation}\n\n{intro} {opening}\n\n{story}\n\n{cta}\n\n{optout}"
 
-
-def llm_message(crm_subject, lang_label, brand, category, product, client, model):
-    prompt = f"""You are a senior clienteling manager for {brand}, a luxury {category.lower()} maison.
-
-CRM OUTREACH SUBJECT: {crm_subject}
-OUTREACH ANGLE: {CRM_ANGLES[crm_subject]['opening']['en']}
-
-FEATURED PIECE:
-- {product['name']} ({product['collection']})
-- Storytelling (English): {product['story']['en']}
-- Storytelling (Traditional Chinese): {product['story']['zh_hant']}
-- Storytelling (Simplified Chinese): {product['story']['zh_hans']}
-
-HARD RULES:
-1. No price, currency, discount, promotion, or availability language.
-2. No invented specifications, materials, or history beyond the storytelling above.
-3. No exclamation marks, no superlatives.
-4. 60–1200 characters.
-5. End with a soft opt-out line.
-6. Tone: restrained, peer-to-peer, not salesy.
-7. Write only in {lang_label}. Do not mix languages.
-
-Return only the message body — no preamble, no quotes."""
-    resp = client.chat.completions.create(
-        model=model,
-        temperature=0.4,
-        messages=[{"role": "user", "content": prompt}],
+    if lang == "en":
+        return (
+            f"Dear {client_name},\n\n"
+            f"I have been meaning to write to you personally, and {ctx['en']} gave me the reason.\n\n"
+            f"{client_detail} came to mind as I was thinking through {item_ref} — "
+            f"I thought you might enjoy seeing what has arrived, or simply hearing from me.\n\n"
+            f"{ctx['cta_en']}\n\n"
+            f"Always,\nYour Client Advisor\n\n"
+            f"If you would prefer not to receive these notes, just let me know."
+        )
+    if lang == "zh_hant":
+        return (
+            f"{client_name} 您好：\n\n"
+            f"一直想親自寫封信給您，{ctx['zh_hant']}正好給我一個理由。\n\n"
+            f"整理 {item_ref} 時，我想起了{client_detail}——"
+            f"覺得您或許會想看看這次到店的東西，或只是想收到我的一封短訊。\n\n"
+            f"{ctx['cta_zh_hant']}\n\n"
+            f"您的客戶顧問 敬上\n\n"
+            f"如您不欲接收此類訊息，請告知。"
+        )
+    return (
+        f"{client_name} 您好：\n\n"
+        f"一直想亲自写封信给您，{ctx['zh_hans']}正好给我一个理由。\n\n"
+        f"整理 {item_ref} 时，我想起了{client_detail}——"
+        f"觉得您或许会想看看这次到店的东西，或只是想收到我的一封短信。\n\n"
+        f"{ctx['cta_zh_hans']}\n\n"
+        f"您的客户顾问 敬上\n\n"
+        f"如您不愿接收此类信息，请告知。"
     )
-    return resp.choices[0].message.content.strip()
 
-
+# ---------- Guardrails ----------
 def guardrails(text):
     issues = []
     if re.search(r"[$€¥£]\s?\d|\b\d{2,3},\d{3}\b", text):
@@ -443,94 +228,82 @@ def guardrails(text):
         issues.append("Opt-out line missing")
     return issues
 
+# ---------- Header ----------
+st.markdown("""
+<div class="brand-header">
+  <div class="brand-mark">VIC · Clienteling Studio</div>
+  <div class="brand-tagline">Private Client · WeCom Outreach · EN / 繁中 / 简中</div>
+</div>
+<div class="hero">
+  <div class="hero-title">Write to one person,<br>not to a segment.</div>
+  <div class="hero-sub">
+    Compose a private note in the voice of a dedicated client advisor — anchored to a real
+    detail you know about the client, tied to a specific house piece, and closed with a
+    low-pressure next step.
+  </div>
+  <hr class="gold-rule">
+</div>
+""", unsafe_allow_html=True)
 
-# ============================================================
-# Sidebar
-# ============================================================
-with st.sidebar:
-    st.markdown("### Configuration")
+# ---------- Layout ----------
+col_left, col_right = st.columns([1, 1.25], gap="large")
 
-    category = st.radio(
-        "Brand category",
-        ["Fashion", "Beauty"],
-        horizontal=True,
+with col_left:
+    st.markdown('<div class="section-label">Compose</div>', unsafe_allow_html=True)
+
+    category = st.radio("Category", ["Fashion", "Beauty"], horizontal=True)
+    brands = FASHION_BRANDS if category == "Fashion" else BEAUTY_BRANDS
+    brand = st.selectbox(f"Maison / Brand ({len(brands)})", brands, index=0,
+                         help="Type to search across the full maison list.")
+
+    subject = st.selectbox("Outreach Subject", OUTREACH_SUBJECTS, index=0)
+
+    client_name = st.text_input("Client first name",
+                                placeholder="e.g., Mrs. Leung")
+    client_detail = st.text_input(
+        "A real detail you know about this client",
+        placeholder="e.g., upcoming trip to Tokyo / prefers the smaller size / bought the Neverfull last spring",
+        help="This is inserted verbatim into the message. Write it in the target language.",
+    )
+    item = st.text_input(
+        "Specific piece or drop (optional)",
+        placeholder="e.g., the Capucines mini in caramel",
     )
 
-    brand_pool = FASHION_BRANDS if category == "Fashion" else BEAUTY_BRANDS
-    default_brand = brand_pool[0]
+    lang_label = st.radio("Language", list(LANGS.keys()), horizontal=True)
+    compose = st.button("Compose private note", use_container_width=True)
 
-    brand = st.selectbox(
-        f"{category} brand (type to search)",
-        brand_pool,
-        index=0,
-        help="Start typing to filter the list.",
-    )
+with col_right:
+    st.markdown('<div class="section-label">The note</div>', unsafe_allow_html=True)
 
-    crm_subject = st.selectbox(
-        "CRM outreach subject",
-        CRM_SUBJECTS,
-    )
-
-    lang_label = st.radio(
-        "Language",
-        ["English", "繁體中文", "简体中文"],
-        horizontal=True,
-    )
-    lang = {"English": "en", "繁體中文": "zh_hant", "简体中文": "zh_hans"}[lang_label]
-
-    st.markdown("---")
-    st.markdown("### API (optional)")
-    provider = st.selectbox("Provider", ["Template (no key)", "DeepSeek", "OpenAI"])
-    api_key = ""
-    model = ""
-    if provider != "Template (no key)":
-        api_key = st.text_input("API key", type="password")
-        model = "deepseek-chat" if provider == "DeepSeek" else "gpt-4o-mini"
-    st.caption("Template mode runs with no key. Retrieval and guardrails are identical.")
-
-# ============================================================
-# Main
-# ============================================================
-col1, col2 = st.columns([1, 2])
-
-with col1:
-    st.markdown('<div class="section-label">Outreach Brief</div>', unsafe_allow_html=True)
-    st.markdown(f"**Brand:** {brand}")
-    st.markdown(f"**Category:** {category}")
-    st.markdown(f"**Subject:** {crm_subject}")
-    st.markdown(f"**Language:** {lang_label}")
-    generate = st.button("Generate Outreach", type="primary", use_container_width=True)
-
-with col2:
-    if generate:
-        product = pick_product(category, crm_subject)
-
-        st.markdown('<div class="section-label">Featured Piece</div>', unsafe_allow_html=True)
-        st.markdown(f"**{product['name']}** · {product['collection']}")
-        st.caption(product["story"][lang])
-
-        client = None
-        if provider != "Template (no key)" and api_key:
-            from openai import OpenAI
-            base = "https://api.deepseek.com" if provider == "DeepSeek" else None
-            client = OpenAI(api_key=api_key, base_url=base)
-
-        with st.spinner("Composing…"):
-            msg = (
-                llm_message(crm_subject, lang_label, brand, category, product, client, model)
-                if client
-                else template_message(crm_subject, lang, brand, category, product)
-            )
-
-        st.markdown('<div class="section-label">WeCom Message</div>', unsafe_allow_html=True)
-        st.text_area("Copy-ready", msg, height=300, label_visibility="collapsed")
-
-        st.markdown('<div class="section-label">Compliance Check</div>', unsafe_allow_html=True)
-        issues = guardrails(msg)
-        if issues:
-            for i in issues:
-                st.error(i)
+    if compose:
+        if not client_name.strip() or not client_detail.strip():
+            st.warning("Please enter a client name and at least one real detail.")
         else:
-            st.success("All guardrails pass")
+            lang = LANGS[lang_label]
+            msg = template_message(
+                subject, brand, client_name.strip(), client_detail.strip(), item.strip(), lang
+            )
+            st.markdown(f'<div class="message-card">{msg}</div>', unsafe_allow_html=True)
+
+            st.markdown('<div class="section-label">Compliance</div>', unsafe_allow_html=True)
+            issues = guardrails(msg)
+            if issues:
+                for i in issues:
+                    st.error(i)
+            else:
+                st.success("All guardrails pass · no price · no discount · opt-out present")
     else:
-        st.info("Select a category, a brand, and a CRM outreach subject, then press Generate.")
+        st.markdown(
+            '<div class="message-empty">'
+            "Enter a client name, one real detail you know about them, and choose a house and an outreach subject."
+            "<br><br>Then press Compose — the note will be written to that one person, not to a segment."
+            "</div>",
+            unsafe_allow_html=True,
+        )
+
+# ---------- Footer ----------
+st.markdown(
+    '<div class="footer">Private Client · Written to one, not to many</div>',
+    unsafe_allow_html=True,
+)
