@@ -5,7 +5,7 @@ and cross-sell recommendations for luxury VIC segments — in English,
 Traditional Chinese, and Simplified Chinese — with code-level compliance guardrails.
 
 ## Live demo
-(https://vic-clienteling-copilot.streamlit.app/)
+https://vic-clienteling-copilot.streamlit.app/
 
 ## What it does
 - Select a VIC segment (High-Frequency Leather Goods Buyer, Dormant VIP, Emerging High-Spender, Anniversary Buyer)
