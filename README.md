@@ -1,34 +1,57 @@
 # VIC Clienteling Copilot
 
-A quiet-luxury editorial web tool that turns a brief about one real client
-into a personalised WeCom message — in English, Traditional Chinese, or
-Simplified Chinese — for any Fashion or Beauty brand, any VIC segment, and
-any of the 20 top CRM outreach themes.
+A quiet-luxury editorial web tool that turns a brief about one real client into
+a personalised WeCom message — without an API key, and with the option to
+upgrade to an LLM.
 
 ## Live demo
 https://vic-clienteling-copilot.streamlit.app/
 
 ## What it does
-1. Pick a brand category (Fashion / Beauty), then a brand from a curated list.
-2. Pick a VIC segment: VVIC, VIC, Core / Repeat, or Aspirational & Entry-Level.
-3. Pick a CRM outreach theme (10 per category).
-4. Fill in "What I Know About This Client" — trip, sizing, recent purchase, specific piece.
-5. Generate. The message opens with a real detail, ties to a specific brand piece, and ends with a low-pressure next step — never a mass blast.
-6. Every output passes six guardrails: no price, no discount, no exclamations, no emojis, length bounds, opt-out present.
-
-## Why it exists
-At DFS/LVMH I ran VIC outreach manually — 1,000 personalised messages → 37 appointments → US$21K.
-The bottleneck was never effort; it was consistency, personalisation, and compliance.
-This tool encodes that discipline as a repeatable prompt engine.
+1. Pick a brand category (Fashion / Beauty), a brand, a VIC segment, and a CRM
+   outreach theme.
+2. Choose a **narrative angle** or leave it on Auto — the engine picks the angle
+   that matches the client context you've filled in.
+3. Fill in "What I Know About This Client" — trip, size, recent purchase,
+   specific piece, notes.
+4. Generate. The message renders from a **modular Spintax library** — four
+   modules (greeting, context hook, core message, soft CTA) joined
+   deterministically per client, so the same inputs produce a stable message
+   and different clients produce genuinely different letters.
+5. Every output passes six guardrails: no price, no discount, no exclamations,
+   no emojis, length bounds, opt-out present.
 
 ## Modes
-- **Template mode** — runs offline, no API key, deterministic output
-- **LLM mode** — OpenAI or DeepSeek, same client-context grounding and guardrails
+- **Template mode** — runs offline, no API key, spintax library
+- **LLM mode** — OpenAI or DeepSeek, same client context and guardrails
 
-## Design
-Editorial luxury: alabaster palette, espresso ink, brushed-gold accent.
-Cormorant Garamond for headings, Inter for body. Hairline dividers.
-A mock product-discovery phone card at the top, inspired by the SS26 lookbook.
+## Architecture
+- `data/templates.json` — spintax template library (themes × angles × modules × languages)
+- `src/spintax.py` — variable substitution + deterministic spintax resolution + angle selection
+- `app.py` — UI, guardrails, mode switching
+
+## Extending the library
+Each theme in `data/templates.json` follows the same shape:
+
+\`\`\`json
+{
+  "category": "fashion|beauty",
+  "angles": [
+    {
+      "id": "...",
+      "name": {"en": "...", "zh_hant": "...", "zh_hans": "..."},
+      "trigger": {"trip": 3, "recent": 2, "piece": 1, "notes": 1, "sizing": 1},
+      "greeting":      {"en": "...", "zh_hant": "...", "zh_hans": "..."},
+      "context_hook":  {"en": "...", "zh_hant": "...", "zh_hans": "..."},
+      "core_message":  {"en": "...", "zh_hant": "...", "zh_hans": "..."},
+      "soft_cta":      {"en": "...", "zh_hant": "...", "zh_hans": "..."}
+    }
+  ]
+}
+\`\`\`
+
+Add new themes as you go — any theme not yet in the library automatically uses
+the `fallback` block, so the app never breaks.
 
 ## Run locally
 \`\`\`bash
