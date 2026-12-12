@@ -491,7 +491,7 @@ st.markdown("""
 <div class="hero-surface">
   <div class="hero-inner">
     <div class="hero-eyebrow">A small tool, made for one purpose</div>
-    <div class="hero-title-large">Written for One.<br/>not Remembered Forever.</div>
+    <div class="hero-title-large">Written for One.<br/> Remembered Forever.</div>
     <div class="hero-divider-line"></div>
     <div class="hero-body">
       A clienteling letter opens with something you actually know about the person —
