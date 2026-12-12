@@ -470,16 +470,13 @@ h1, h2, h3 { font-family: 'Cormorant Garamond', serif !important; font-weight: 5
 .main-subtitle { font-size: 0.95rem; color: rgba(34,30,26,0.55); margin: 0 0 2rem; letter-spacing: 0.02em; }
 .section-title { font-size: 1.6rem !important; margin: 2rem 0 0.4rem !important; }
 .section-hint { font-size: 0.85rem; color: rgba(34,30,26,0.55); margin: 0 0 1.2rem; font-style: italic; }
-.hero-surface { background: radial-gradient(circle at 20% 30%, #EDE5D8 0%, #E5DCCC 55%, #DCD1BD 100%); padding: 56px 24px; margin: 0 0 2rem; position: relative; border: 1px solid rgba(34,30,26,0.06); }
-.hero-phone { background: #FBF8F2; max-width: 340px; margin: 0 auto; padding: 26px 22px 30px; box-shadow: 0 40px 80px rgba(34,30,26,0.14); border: 1px solid rgba(34,30,26,0.08); }
-.hero-notch { width: 64px; height: 4px; background: rgba(34,30,26,0.14); border-radius: 2px; margin: 0 auto 18px; }
-.hero-image { height: 240px; background: linear-gradient(135deg, #D4C4B0 0%, #A8875A 55%, #6B5A4A 100%); margin-bottom: 18px; position: relative; }
-.hero-image-label { position: absolute; bottom: 12px; left: 14px; font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245,241,234,0.92); }
-.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: #A8875A; text-align: center; margin-bottom: 6px; }
-.hero-title { font-size: 1.7rem !important; text-align: center; margin: 0 0 6px !important; }
-.hero-caption { text-align: center; font-size: 0.78rem; color: rgba(34,30,26,0.5); font-style: italic; margin: 0 0 16px; }
-.hero-divider { border: none; border-top: 1px solid rgba(34,30,26,0.1); margin: 14px 0; }
-.hero-body { font-size: 0.8rem; line-height: 1.7; color: rgba(34,30,26,0.72); text-align: center; margin: 0; }
+.hero-surface { background: radial-gradient(circle at 20% 30%, #EDE5D8 0%, #E5DCCC 55%, #DCD1BD 100%); padding: 64px 28px 60px; margin: 0 0 2rem; border: 1px solid rgba(34,30,26,0.06); }
+.hero-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: #A8875A; margin-bottom: 12px; }
+.hero-title-large { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; line-height: 1.15; color: #221E1A; font-weight: 500; margin: 0 0 18px; }
+.hero-divider-line { width: 36px; height: 1px; background: #A8875A; margin: 0 auto 20px; }
+.hero-body { font-size: 0.88rem; line-height: 1.75; color: rgba(34,30,26,0.72); text-align: center; margin: 0 0 18px; }
+.hero-body-small { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(34,30,26,0.5); margin: 0; }
 .message-card { background: #FBF8F2; border: 1px solid rgba(34,30,26,0.1); border-left: 3px solid #A8875A; padding: 28px 30px; font-size: 0.95rem; line-height: 1.85; color: #221E1A; white-space: pre-wrap; margin: 1rem 0 1.5rem; }
 div[data-testid="stSelectbox"] label, div[data-testid="stTextInput"] label, div[data-testid="stTextArea"] label, div[data-testid="stRadio"] label { font-size: 0.72rem !important; letter-spacing: 0.12em !important; text-transform: uppercase !important; color: rgba(34,30,26,0.6) !important; font-weight: 500 !important; }
 div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, div[data-baseweb="textarea"] > div { border-radius: 0 !important; border-color: rgba(34,30,26,0.15) !important; background: #FBF8F2 !important; }
@@ -491,14 +488,19 @@ div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, div[data-base
 st.markdown(CSS, unsafe_allow_html=True)
 
 st.markdown("""
-<div class="hero-surface"><div class="hero-phone"><div class="hero-notch"></div>
-<div class="hero-image"><div class="hero-image-label">SS26 · PRIVATE PREVIEW</div></div>
-<div class="hero-eyebrow">The Lookbook</div>
-<div class="hero-title">The Nocturne Collection</div>
-<div class="hero-caption">For the client who already knows.</div>
-<hr class="hero-divider" />
-<div class="hero-body">A private appointment can be arranged before the collection opens to the floor.</div>
-</div></div>
+<div class="hero-surface">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A small tool, made for one purpose</div>
+    <div class="hero-title-large">Write like an advisor,<br/>not a CRM blast.</div>
+    <div class="hero-divider-line"></div>
+    <div class="hero-body">
+      A clienteling letter opens with something you actually know about the person —
+      a trip, a piece they took last season, a preference — and closes with an easy
+      next step. This tool does one thing: it turns that discipline into a workflow.
+    </div>
+    <div class="hero-body-small">Pick a brand. Pick a client. Pick a theme. Add one real detail.</div>
+  </div>
+</div>
 """, unsafe_allow_html=True)
 st.markdown('<h1 class="main-title">Clienteling Studio</h1>', unsafe_allow_html=True)
 st.markdown('<p class="main-subtitle">One client. One message. Written like a note, not a blast.</p>', unsafe_allow_html=True)
