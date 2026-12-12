@@ -1,0 +1,228 @@
+{
+  "version": "2.0",
+  "opt_out_pool": {
+    "en": [
+      "If these notes aren't useful, just say so and I'll stop — no explanation needed.",
+      "Should you prefer fewer messages, tell me and I'll change how I reach you.",
+      "If you'd rather I didn't write like this, one word is enough and I'll adjust."
+    ],
+    "zh_hant": [
+      "如這些訊息對您沒有幫助，說一聲便可，我會停止——不需解釋。",
+      "如您希望我少寫一點，告訴我，我會調整聯絡的方式。",
+      "如您不喜歡這種寫法，一個字就夠，我會改。"
+    ],
+    "zh_hans": [
+      "如这些信息对您没有帮助，说一声便可，我会停止——不需解释。",
+      "如您希望我少写一点，告诉我，我会调整联络的方式。",
+      "如您不喜欢这种写法，一个字就够，我会改。"
+    ]
+  },
+  "themes": {
+    "Private Collection Previews & Early Access": {
+      "category": "fashion",
+      "angles": [
+        {
+          "id": "quiet_access",
+          "name": {
+            "en": "Quiet Access",
+            "zh_hant": "靜默專屬",
+            "zh_hans": "静默专属"
+          },
+          "trigger": {"trip": 0, "recent": 1, "piece": 2, "notes": 1, "sizing": 0},
+          "greeting": {
+            "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {I'll keep this brief|just a short note|writing before the week gets away from us}.",
+            "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{簡單幾句|寫幾句就好|趁這週還沒忙起來先寫給你}。",
+            "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{简单几句|写几句就好|趁这周还没忙起来先写给你}。"
+          },
+          "context_hook": {
+            "en": "{I've been keeping an eye on what comes in before it reaches the floor,|I've started setting things aside earlier than I used to,|There's a rhythm to how I now watch the incoming pieces,} and {{Piece}} is the one I've kept closest.",
+            "zh_hant": "{我習慣在新貨還沒上架之前先看一輪，|我現在比從前更早開始留東西，|我開始用一個節奏去看每一批到店的作品，}而 {{Piece}} 是我留得最近的一件。",
+            "zh_hans": "{我习惯在新货还没上架之前先看一轮，|我现在比从前更早开始留东西，|我开始用一个节奏去看每一批到店的作品，}而 {{Piece}} 是我留得最近的一件。"
+          },
+          "core_message": {
+            "en": "{It's off the floor until Friday. I'd rather you saw it first than read about it later.|Nothing is public yet. I've put your name against one, no obligation attached.|It won't be shown widely. I'd like you to have the first look, quietly.}",
+            "zh_hant": "{這件會留到週五才上架。與其讓您之後看到，不如先讓您看。|還沒對外。我把其中一件寫了您的名字，沒有附帶任何條件。|這件不會大範圍展示。我想讓您安靜地先看一眼。}",
+            "zh_hans": "{这件会留到周五才上架。与其让您之后看到，不如先让您看。|还没对外。我把其中一件写了您的名字，没有附带任何条件。|这件不会大范围展示。我想让您安静地先看一眼。}"
+          },
+          "soft_cta": {
+            "en": "{No need to reply today. If it's of interest, tell me a window and I'll hold it.|Reply whenever suits — I'll keep it off the floor until then.|If it's not for you, no harm. If it is, one word and I'll set it aside.}",
+            "zh_hant": "{今天不用回。如有興趣，告訴我一個時段，我留著。|您方便時再回，我會把它留在後場。|如不合適，無妨。如合適，一句話，我為您留。}",
+            "zh_hans": "{今天不用回。如有兴趣，告诉我一个时段，我留着。|您方便时再回，我会把它留在后场。|如不合适，无妨。如合适，一句话，我为您留。}"
+          }
+        },
+        {
+          "id": "anticipatory",
+          "name": {
+            "en": "Anticipatory",
+            "zh_hant": "情境預判",
+            "zh_hans": "情境预判"
+          },
+          "trigger": {"trip": 3, "recent": 1, "piece": 1, "notes": 2, "sizing": 1},
+          "greeting": {
+            "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {I've been meaning to write since I saw your calendar note|thinking of you ahead of {{Trip}}|writing before {{Trip}} gets too close}.",
+            "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{看到您的行程之後就一直想寫|趁 {{Trip}} 還沒太近先寫|想到您 {{Trip}} 的事，先動筆}。",
+            "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{看到您的行程之后就一直想写|趁 {{Trip}} 还没太近先写|想到您 {{Trip}} 的事，先动笔}。"
+          },
+          "context_hook": {
+            "en": "{Knowing {{Trip}} is coming up, I thought of {{Piece}} — it travels well and reads quietly in a room.|With {{Trip}} on the horizon, {{Piece}} felt like the right thing to put in front of you first.|Since {{Trip}} is on your mind, {{Piece}} seemed worth a look before anything else.}",
+            "zh_hant": "{知道您 {{Trip}}，我想到了 {{Piece}}——它適合帶出門，在房間裡也安靜得體。|{{Trip}} 將近，{{Piece}} 是我第一個想放在您面前的。|既然您心裡有 {{Trip}}，{{Piece}} 似乎值得先看一眼。}",
+            "zh_hans": "{知道您 {{Trip}}，我想到了 {{Piece}}——它适合带出门，在房间里也安静得体。|{{Trip}} 将近，{{Piece}} 是我第一个想放在您面前的。|既然您心里有 {{Trip}}，{{Piece}} 似乎值得先看一眼。}"
+          },
+          "core_message": {
+            "en": "{It's part of the private preview, not yet on the floor. I'd rather you saw it in the context of your trip than in a display.|The preview opened this week to a short list. Your name is on it, and {{Piece}} is the piece I'd point you to first.|The collection is quiet this season — {{Piece}} is the one I keep coming back to for you, given where you're going.}",
+            "zh_hant": "{這件屬於私人預覽，還沒上架。與其讓它在陳列架上被看到，不如讓它在您的旅程語境裡被看到。|預覽本週對小範圍開放，您的名字在上面，而 {{Piece}} 是我第一個會指給您看的。|這一季的系列很安靜——考慮到您要去的地方，{{Piece}} 是我一直回味的那一件。}",
+            "zh_hans": "{这件属于私人预览，还没上架。与其让它在陈列架上被看到，不如让它在您的旅程语境里被看到。|预览本周对小范围开放，您的名字在上面，而 {{Piece}} 是我第一个会指给您看的。|这一季的系列很安静——考虑到您要去的地方，{{Piece}} 是我一直回味的那一件。}"
+          },
+          "soft_cta": {
+            "en": "{If you'd like, I can send one more photograph — from an angle that shows how it sits.|Tell me a window before {{Trip}} and I'll arrange a quiet half hour.|If it feels right, I'll set it aside until you're back.}",
+            "zh_hant": "{如您願意，我可以再寄一張照片——從能看出它怎麼落在身上的角度。|告訴我 {{Trip}} 之前的一個時段，我安排安靜的半小時。|如合適，我會留到您回來。}",
+            "zh_hans": "{如您愿意，我可以再寄一张照片——从能看出它怎么落在身上的角度。|告诉我 {{Trip}} 之前的一个时段，我安排安静的半小时。|如合适，我会留到您回来。}"
+          }
+        },
+        {
+          "id": "first_look",
+          "name": {
+            "en": "First Look",
+            "zh_hant": "第一眼",
+            "zh_hans": "第一眼"
+          },
+          "trigger": {"trip": 0, "recent": 2, "piece": 3, "notes": 1, "sizing": 1},
+          "greeting": {
+            "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {this came in this morning and you came to mind|quick note — something arrived today|writing fast before the floor opens}.",
+            "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{這件今早到店，我想到您|簡短寫一句——今天到了件東西|趁開店前先寫}。",
+            "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{这件今早到店，我想到您|简短写一句——今天到了件东西|趁开店前先写}。"
+          },
+          "context_hook": {
+            "en": "{{Piece}} is here. {Given what you took last time,|Remembering how you wear things,|Thinking of the way you tend to style a piece,} it felt right to send this before anyone else sees it.",
+            "zh_hant": "{{Piece}} 到了。{想到您上次帶走的那件，|記得您穿東西的方式，|想到您一貫的搭配節奏，}我覺得該在別人看到之前先寄給您。",
+            "zh_hans": "{{Piece}} 到了。{想到您上次带走的那件，|记得您穿东西的方式，|想到您一贯的搭配节奏，}我觉得该在别人看到之前先寄给您。"
+          },
+          "core_message": {
+            "en": "{It's in the back, not on display. Nothing is being held for anyone else yet.|First look only — nothing public. If it doesn't feel right, that's fine too.|I have it here. It'll go to the floor Thursday, but not before you've seen it.}",
+            "zh_hant": "{它在後場，還沒上架。目前沒有為其他人保留。|只是先讓您看一眼——還沒公開。如不合適，也沒關係。|東西在我這。週四才上架，但在您看過之前不會先給別人。}",
+            "zh_hans": "{它在后场，还没上架。目前没有为其他人保留。|只是先让您看一眼——还没公开。如不合适，也没关系。|东西在我这。周四才上架，但在您看过之前不会先给别人。}"
+          },
+          "soft_cta": {
+            "en": "{If you're curious, I can send two more angles — nothing formal.|Tell me if you'd like to try it — no rush, I'll keep it aside.|A quick reply is enough. If you want it, I'll hold it until the weekend.}",
+            "zh_hant": "{如您好奇，我可以再寄兩個角度——不用正式。|如想試，告訴我——不急，我會留著。|簡單回一句就夠。如您想要，我留到週末。}",
+            "zh_hans": "{如您好奇，我可以再寄两个角度——不用正式。|如想试，告诉我——不急，我会留着。|简单回一句就够。如您想要，我留到周末。}"
+          }
+        }
+      ]
+    },
+    "Predictive Replenishment & Routine Continuity": {
+      "category": "beauty",
+      "angles": [
+        {
+          "id": "read_the_bottle",
+          "name": {
+            "en": "Read the Bottle",
+            "zh_hant": "用量判讀",
+            "zh_hans": "用量判读"
+          },
+          "trigger": {"trip": 0, "recent": 3, "piece": 2, "notes": 1, "sizing": 0},
+          "greeting": {
+            "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {doing the maths on your {{Recent}} — you're probably about halfway through|thinking of your {{Recent}} — it's likely nearing the point|looking back at when you took the {{Recent}},} and I wanted to write before you ran out.",
+            "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{我算了一下您那瓶 {{Recent}} 的時間——應該差不多用了一半|想到您的 {{Recent}}——大概快到那個節點|看了一下您帶走 {{Recent}} 的日子，}想在您用完之前先寫。",
+            "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{我算了一下您那瓶 {{Recent}} 的时间——应该差不多用了一半|想到您的 {{Recent}}——大概快到那个节点|看了一下您带走 {{Recent}} 的日子，}想在您用完之前先写。"
+          },
+          "context_hook": {
+            "en": "{No need to check the bottle — I keep the date you took it.|You probably haven't noticed it yet, but the timing lines up.|It's not a reminder, just a sense of where you are with it.}",
+            "zh_hant": "{不用看瓶身——您帶走那天的日期我有記。|您大概還沒注意到，但時間剛剛好對上。|這不是提醒，只是大概知道您用到哪裡。}",
+            "zh_hans": "{不用看瓶身——您带走那天的日期我有记。|您大概还没注意到，但时间刚刚好对上。|这不是提醒，只是大概知道您用到哪里。}"
+          },
+          "core_message": {
+            "en": "{I've set a fresh one aside for you. It's not on the shelf, so it won't be sold to someone else.|A new bottle is here, still boxed. I'd rather hold it for you than let it go to a walk-in.|The next one is in — I've kept your name against it, no obligation.}",
+            "zh_hant": "{我為您留了一瓶新的。它不在架上，所以不會被別人買走。|新的到了，還沒拆盒。與其讓它被路過的客人帶走，不如為您留著。|下一瓶已經到了——我寫了您的名字，沒有任何附帶條件。}",
+            "zh_hans": "{我为您留了一瓶新的。它不在架上，所以不会被别人买走。|新的到了，还没拆盒。与其让它被路过的客人带走，不如为您留着。|下一瓶已经到了——我写了您的名字，没有任何附带条件。}"
+          },
+          "soft_cta": {
+            "en": "{Tell me when you'd like it and I'll send it, or you can collect next time you're in.|No rush — just say the word and I'll arrange delivery or pickup.|If you want to switch the routine a little this time, tell me; otherwise I'll send the same.}",
+            "zh_hant": "{告訴我您想什麼時候要，我寄過去，或您下次到店時取。|不急——一句話，我安排寄送或取貨。|如這次想微調一下 routine，告訴我；不然我就寄同一款。}",
+            "zh_hans": "{告诉我您想什么时候要，我寄过去，或您下次到店时取。|不急——一句话，我安排寄送或取货。|如这次想微调一下 routine，告诉我；不然我就寄同一款。}"
+          }
+        },
+        {
+          "id": "season_shift",
+          "name": {
+            "en": "Season Shift",
+            "zh_hant": "季節轉換",
+            "zh_hans": "季节转换"
+          },
+          "trigger": {"trip": 1, "recent": 2, "piece": 1, "notes": 2, "sizing": 1},
+          "greeting": {
+            "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {the air changed this week — you'll feel it before you notice it|the season turned without much warning|there's a shift in the weather, and your skin likely knows before you do}.",
+            "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{這週空氣變了——您大概會先感覺到，才注意到|季節轉得沒什麼預告|天氣有點轉，您的皮膚大概比您先知道}。",
+            "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{这周空气变了——您大概会先感觉到，才注意到|季节转得没什么预告|天气有点转，您的皮肤大概比您先知道}。"
+          },
+          "context_hook": {
+            "en": "{Every time this happens, the {{Recent}} you've been using starts to feel a little off around week three. It's not the product — it's the season.|You've been on {{Recent}} for a while now, and this is usually when a small adjustment helps.|The {{Recent}} you took last time is a solid base — it just needs one small addition for this weather.}",
+            "zh_hant": "{每次天氣這樣轉，您用的 {{Recent}} 大概在第三週左右開始有點不順。不是產品的問題——是季節。|您用 {{Recent}} 已有一段時間，通常就是這種時候，微調一下會舒服很多。|您上次帶走的 {{Recent}} 是一個很穩的底——只需要為這個天氣加一點點。}",
+            "zh_hans": "{每次天气这样转，您用的 {{Recent}} 大概在第三周左右开始有点不顺。不是产品的问题——是季节。|您用 {{Recent}} 已有一段时间，通常就是这种时候，微调一下会舒服很多。|您上次带走的 {{Recent}} 是一个很稳的底——只需要为这个天气加一点点。}"
+          },
+          "core_message": {
+            "en": "{I've put a small adjustment aside — nothing dramatic, just one step that tends to help at this point in the year.|A light seasonal addition, in the same family as what you already use. I'd rather you tried it than read about it.|It's a small shift in the routine, not a new routine. That's usually the right move at this time of year.}",
+            "zh_hant": "{我為您留了一個小小的調整——不用大改，只是在一年中的這個時點，通常會有幫助的一步。|一個輕量的季節補充，與您現有的產品同一個家族。與其讓您讀介紹，不如讓您先試。|這是一個 routine 上的小轉，不是一個新的 routine。這種時候，通常是對的做法。}",
+            "zh_hans": "{我为您留了一个小小的调整——不用大改，只是在一年中的这个时点，通常会有帮助的一步。|一个轻量的季节补充，与您现有的产品同一个家族。与其让您读介绍，不如让您先试。|这是一个 routine 上的小转，不是一个新的 routine。这种时候，通常是对的做法。}"
+          },
+          "soft_cta": {
+            "en": "{If it helps, I can send it alongside your next order — no separate trip needed.|Tell me if you'd like to try it, and I'll put it aside until you're ready.|If you'd rather wait and see, that's fine — just tell me when you want it.}",
+            "zh_hant": "{如合用，我可以隨您下一次的訂單一起寄——不用另外跑一趟。|如想試，告訴我，我會為您留到您準備好。|如您想先觀察一下，也沒問題——想要的時候告訴我。}",
+            "zh_hans": "{如合用，我可以随您下一次的订单一起寄——不用另外跑一趟。|如想试，告诉我，我会为您留到您准备好。|如您想先观察一下，也没问题——想要的时候告诉我。}"
+          }
+        },
+        {
+          "id": "soft_reminder",
+          "name": {
+            "en": "Soft Reminder",
+            "zh_hant": "輕聲提醒",
+            "zh_hans": "轻声提醒"
+          },
+          "trigger": {"trip": 1, "recent": 1, "piece": 0, "notes": 1, "sizing": 0},
+          "greeting": {
+            "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {just a small note, nothing urgent|hope this doesn't feel like a nudge|a short one — no urgency at all}.",
+            "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{只是寫幾句，不急|希望這不像是在催促|簡短幾句——完全沒有急的意思}。",
+            "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{只是写几句，不急|希望这不像是在催促|简短几句——完全没有急的意思}。"
+          },
+          "context_hook": {
+            "en": "{You've been with {{Recent}} for a while now, and this is about the point where people usually think about the next one.|The {{Recent}} you took last time is probably getting low — but only you'd know for sure.|It's been a few months since the {{Recent}}. No reason for a reminder, just a natural point.}",
+            "zh_hant": "{您用 {{Recent}} 已有一段時間，通常就是大家開始想下一瓶的時候。|您上次帶走的 {{Recent}} 應該差不多見底——不過真正知道的人只有您。|距離上次的 {{Recent}} 已過了幾個月。不是要提醒，只是自然到了這個節點。}",
+            "zh_hans": "{您用 {{Recent}} 已有一段时间，通常就是大家开始想下一瓶的时候。|您上次带走的 {{Recent}} 应该差不多见底——不过真正知道的人只有您。|距离上次的 {{Recent}} 已过了几个月。不是要提醒，只是自然到了这个节点。}"
+          },
+          "core_message": {
+            "en": "{I've kept one aside, just in case. It'll sit here quietly until you need it.|If the timing is right, I can have one ready. If not, no harm at all.|There's one in stock, and it's in your name if you want it.}",
+            "zh_hant": "{我留了一瓶，以備不時。它會安靜地待在這裡，直到您需要。|如時間對，我可以先準備一瓶。如不對，完全無妨。|有一瓶在，如您想要，就寫您的名字。}",
+            "zh_hans": "{我留了一瓶，以备不时。它会安静地待在这里，直到您需要。|如时间对，我可以先准备一瓶。如不对，完全无妨。|有一瓶在，如您想要，就写您的名字。}"
+          },
+          "soft_cta": {
+            "en": "{Reply whenever it suits, or don't — I'll check in again in a few weeks if I haven't heard.|If you want it, say so and I'll arrange. If not, I'll simply keep it for next time.|If you're set for now, I'll leave you to it. If not, one word and I'll sort it.}",
+            "zh_hant": "{您方便時再回，或不回也可以——如果沒收到消息，我過幾週再問候。|如想要，告訴我，我來安排。如不要，我就留到下次。|如您現在夠用，我就不打擾。如不夠，一句話，我來處理。}",
+            "zh_hans": "{您方便时再回，或不回也可以——如果没收到消息，我过几周再问候。|如想要，告诉我，我来安排。如不要，我就留到下次。|如您现在够用，我就不打扰。如不够，一句话，我来处理。}"
+          }
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "greeting": {
+      "en": "{Hi|Hello|Good evening} {{Customer_Name}}, {a short note|writing briefly|just a few lines}.",
+      "zh_hant": "{Hi|Hello|晚安} {{Customer_Name}}，{簡短幾句|寫幾句|只是幾行字}。",
+      "zh_hans": "{Hi|Hello|晚安} {{Customer_Name}}，{简单几句|写几句|只是几行字}。"
+    },
+    "context_hook": {
+      "en": "I've been thinking about {{Piece}} and what would suit you.",
+      "zh_hant": "我一直在想 {{Piece}}，以及什麼會適合您。",
+      "zh_hans": "我一直在想 {{Piece}}，以及什么会适合您。"
+    },
+    "core_message": {
+      "en": "It's here, not yet on the floor, and I wanted you to know before it goes wider.",
+      "zh_hant": "東西在，還沒上架，想在它更公開之前先讓您知道。",
+      "zh_hans": "东西在，还没上架，想在它更公开之前先让您知道。"
+    },
+    "soft_cta": {
+      "en": "If it's of interest, tell me a window. If not, no harm.",
+      "zh_hant": "如有興趣，告訴我一個時段。如不合適，無妨。",
+      "zh_hans": "如有兴趣，告诉我一个时段。如不合适，无妨。"
+    }
+  }
+}
